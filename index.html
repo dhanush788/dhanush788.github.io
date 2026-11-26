@@ -3,16 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dhanush P K — Software Engineer, Kochi</title>
-<meta name="description" content="Software engineer in Kochi, India. Backend systems for finance at Nav Technologies.">
+<title>Dhanush P K — Backend Engineer, Kochi · Payments &amp; Go</title>
+<meta name="description" content="Backend engineer in Kochi, India. I build payment gateways and multi-tenant lending platforms in Node.js, TypeScript and Go, on Postgres, Redis and Kafka.">
 <meta name="author" content="Dhanush P K">
 <meta name="theme-color" content="#f3f0e7">
-<meta property="og:type" content="profile">
-<meta property="og:title" content="Dhanush P K">
-<meta property="og:description" content="Software engineer in Kochi, India. Backend systems for finance at Nav Technologies.">
-<meta property="og:url" content="https://dhanush.lymsta.com/">
-<meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://dhanush.lymsta.com/">
+
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Dhanush P K">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Dhanush P K — Backend Engineer, Kochi">
+<meta property="og:description" content="Payments, lending platforms, and the queues and audit trails they run on. Backend engineer in Kochi, India.">
+<meta property="og:url" content="https://dhanush.lymsta.com/">
+<meta property="og:image" content="https://dhanush.lymsta.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Newspaper masthead reading Dhanush P K — I build backend systems for finance.">
+<meta property="profile:first_name" content="Dhanush">
+<meta property="profile:last_name" content="P K">
+<meta property="profile:username" content="dhanush788">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dhanush P K — Backend Engineer, Kochi">
+<meta name="twitter:description" content="Payments, lending platforms, and the queues and audit trails they run on.">
+<meta name="twitter:image" content="https://dhanush.lymsta.com/og.png">
+<meta name="twitter:image:alt" content="Newspaper masthead reading Dhanush P K — I build backend systems for finance.">
+
+<link rel="me" href="https://github.com/dhanush788">
+<link rel="me" href="https://www.linkedin.com/in/dhanush-p-k">
+<link rel="me" href="mailto:dhanushpk50@gmail.com">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23f3f0e7'/><text x='50' y='76' font-family='Georgia,serif' font-weight='bold' font-size='78' fill='%23191714' text-anchor='middle'>D</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -166,6 +186,11 @@ p:last-child{margin-bottom:0}
   font-size:.645rem;letter-spacing:.17em;text-transform:uppercase;color:var(--faint);
 }
 
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);
+ padding:10px 16px;font-size:.75rem;letter-spacing:.17em;text-transform:uppercase;border:0;z-index:9}
+.skip:focus{left:0}
+:focus-visible{outline:2px solid var(--spot);outline-offset:3px}
+
 ::selection{background:var(--ink);color:var(--paper)}
 
 @media print{
@@ -179,39 +204,78 @@ p:last-child{margin-bottom:0}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Dhanush P K",
-  "alternateName": ["Dhanush PK", "Dhanush P. K.", "Dhanush Padinjare Kizhakkethil"],
-  "url": "https://dhanush.lymsta.com/",
-  "image": "https://avatars.githubusercontent.com/u/49669852?v=4",
-  "jobTitle": "Software Development Engineer",
-  "email": "mailto:dhanushpk50@gmail.com",
-  "telephone": "+91-9746530193",
-  "worksFor": { "@type": "Organization", "name": "Nav Technologies" },
-  "alumniOf": {
-    "@type": "CollegeOrUniversity",
-    "name": "Cochin University of Science and Technology"
-  },
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Kochi",
-    "addressRegion": "Kerala",
-    "addressCountry": "IN"
-  },
-  "knowsAbout": ["Backend engineering","Payment systems","Distributed systems","Go","Node.js","TypeScript","PostgreSQL","Kafka"],
-  "sameAs": [
-    "https://github.com/dhanush788",
-    "https://www.linkedin.com/in/dhanush-p-k",
-    "https://medium.com/@dhanushpk50",
-    "https://www.npmjs.com/package/passkey_linker"
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": "https://dhanush.lymsta.com/#page",
+      "url": "https://dhanush.lymsta.com/",
+      "name": "Dhanush P K — Backend Engineer, Kochi",
+      "description": "Backend engineer in Kochi, India. Payment gateways, multi-tenant lending platforms, and infrastructure tools in Go.",
+      "inLanguage": "en-IN",
+      "mainEntity": { "@id": "https://dhanush.lymsta.com/#dhanush" },
+      "isPartOf": { "@id": "https://dhanush.lymsta.com/#website" },
+      "primaryImageOfPage": { "@type": "ImageObject", "url": "https://dhanush.lymsta.com/og.png", "width": 1200, "height": 630 }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://dhanush.lymsta.com/#website",
+      "url": "https://dhanush.lymsta.com/",
+      "name": "Dhanush P K",
+      "inLanguage": "en-IN",
+      "publisher": { "@id": "https://dhanush.lymsta.com/#dhanush" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://dhanush.lymsta.com/#dhanush",
+      "name": "Dhanush P K",
+      "alternateName": ["Dhanush PK", "Dhanush P. K.", "Dhanush Padinjare Kizhakkethil"],
+      "url": "https://dhanush.lymsta.com/",
+      "mainEntityOfPage": { "@id": "https://dhanush.lymsta.com/#page" },
+      "image": "https://avatars.githubusercontent.com/u/49669852?v=4",
+      "description": "Backend engineer building financial infrastructure: payment orchestration between banks, multi-tenant lending platforms, and the queueing and auditing that keep them correct under failure.",
+      "jobTitle": "Software Development Engineer",
+      "email": "mailto:dhanushpk50@gmail.com",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Nav Technologies",
+        "url": "https://navtechnologies.in/"
+      },
+      "hasOccupation": {
+        "@type": "Occupation",
+        "name": "Backend Software Engineer",
+        "occupationLocation": { "@type": "City", "name": "Kochi" },
+        "skills": "Node.js, TypeScript, Go, PostgreSQL, Redis, Apache Kafka, payment systems, distributed systems, authentication"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Cochin University of Science and Technology",
+        "url": "https://cusat.ac.in/"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Kochi",
+        "addressRegion": "Kerala",
+        "addressCountry": "IN"
+      },
+      "knowsAbout": [
+        "Backend engineering","Payment systems","Payment gateways","Distributed systems",
+        "Go","Node.js","TypeScript","PostgreSQL","Apache Kafka","Redis",
+        "Authentication","OpenID Connect","WebAuthn","Fintech"
+      ],
+      "sameAs": [
+        "https://github.com/dhanush788",
+        "https://www.linkedin.com/in/dhanush-p-k",
+        "https://medium.com/@dhanushpk50",
+        "https://www.npmjs.com/package/passkey_linker"
+      ]
+    }
   ]
 }
 </script>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta property="og:site_name" content="Dhanush P K">
-<meta property="og:locale" content="en_IN">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="sheet">
 
 <header>
@@ -222,11 +286,12 @@ p:last-child{margin-bottom:0}
     <span>Kochi, India</span>
     <span class="mid">Software Engineer &middot; Backend &amp; Infrastructure</span>
     <span class="edition">
-      <a href="resume.pdf">Résumé</a> &nbsp;&middot;&nbsp; <button id="theme" type="button">Theme: System</button>
+      <a href="resume.pdf">Résumé</a> &nbsp;&middot;&nbsp; <button id="theme" type="button" aria-label="Colour theme: System">Theme: System</button>
     </span>
   </div>
 </header>
 
+<main id="main">
 <article class="lead">
   <h2 class="headline">I build backend systems for finance.</h2>
   <p class="standfirst">Payments, lending platforms, and the queues and audit trails they run on.</p>
@@ -238,7 +303,7 @@ p:last-child{margin-bottom:0}
   </div>
 </article>
 
-<div class="band"><h2>Work</h2></div>
+<div class="band" id="work"><h2>Work</h2></div>
 
 <div class="body">
   <div class="main">
@@ -247,7 +312,7 @@ p:last-child{margin-bottom:0}
       <h3>Nav Technologies</h3>
       <p class="kicker">Software Development Engineer &middot; 2025–present</p>
       <p>Led the architecture for COLIGO 7.0: multi-tenant, transaction-safe processing, caching. It onboarded an NBFC with 150+ branches and ₹500+ Cr AUM.</p>
-      <p>Built a payment gateway on Node.js, Kafka and Postgres that orchestrates transactions across several banks, including the APIs, webhooks and dashboard.</p>
+      <p>Built a payment gateway on Node.js, Kafka and Postgres that orchestrates transactions across several banks — APIs, webhooks and dashboard — carrying ₹1+ Cr in daily transaction value.</p>
       <p>Replaced cron scheduling with a Redis-backed queue and watchdog that reruns failed and stalled jobs.</p>
     </div>
 
@@ -263,7 +328,7 @@ p:last-child{margin-bottom:0}
       <p>Built a SaaS iOS measurement app with ARKit. 10,000+ downloads.</p>
     </div>
 
-    <div class="band"><h2>Building</h2></div>
+    <div class="band" id="building"><h2>Building</h2></div>
 
     <div class="art">
       <h3>bastion-os</h3>
@@ -303,7 +368,7 @@ p:last-child{margin-bottom:0}
   </aside>
 </div>
 
-<div class="band"><h2>Selected Projects</h2></div>
+<div class="band" id="projects"><h2>Selected Projects</h2></div>
 
 <div class="cols2">
   <div class="art">
@@ -334,6 +399,34 @@ p:last-child{margin-bottom:0}
   </div>
 
 </div>
+</main>
+
+<div class="band" id="writing"><h2>Writing</h2></div>
+
+<div class="cols2">
+<!-- WRITING:START -->
+  <div class="art">
+    <h3><a href="https://medium.com/@dhanushpk50/commands-i-actually-reach-for-as-a-backend-engineer-9a9c67e83df7">Commands I Actually Reach For as a Backend Engineer</a></h3>
+    <p class="kicker">Linux · Programming · Jul 2026</p>
+    <p>Every “Linux cheat sheet” post ends up being a man-page dump nobody asked for.</p>
+  </div>
+  <div class="art">
+    <h3><a href="https://medium.com/@dhanushpk50/migrating-an-on-premises-oracle-database-to-aws-rds-using-s3-b7e149ced7ee">Migrating an On-Premises Oracle Database to AWS RDS Using S3</a></h3>
+    <p class="kicker">Jun 2026</p>
+    <p>Moving your Oracle database to the cloud doesn’t have to be complex.</p>
+  </div>
+  <div class="art">
+    <h3><a href="https://medium.com/@dhanushpk50/mysql-master-slave-replication-with-docker-step-by-step-setup-guide-4333b5ebd02f">MySQL Master–Slave Replication with Docker: Step-by-Step Setup Guide</a></h3>
+    <p class="kicker">MySQL · DevOps · Oct 2025</p>
+    <p>In simple terms, MySQL replication means one database (called the slave or replica) continuously maintains an up-to-date copy of another database…</p>
+  </div>
+  <div class="art">
+    <h3><a href="https://medium.com/@dhanushpk50/unleashing-your-name-on-github-an-adventure-in-commit-mapping-40fe98923ab5">Unleashing Your Name on GitHub: An Adventure in Commit Mapping</a></h3>
+    <p class="kicker">GitHub · Jan 2024</p>
+    <p>Ever wondered if your name could make an appearance on the GitHub contribution map?</p>
+  </div>
+<!-- WRITING:END -->
+</div>
 
 <div class="folio">
   <span>&copy; 2026 Dhanush P K</span>
@@ -353,7 +446,9 @@ p:last-child{margin-bottom:0}
     var m=modes[i];
     var dark = m==='dark' || (m==='system' && mq && mq.matches);
     if(dark) root.setAttribute('data-theme','dark'); else root.removeAttribute('data-theme');
-    btn.textContent='Theme: '+m.charAt(0).toUpperCase()+m.slice(1);
+    var label=m.charAt(0).toUpperCase()+m.slice(1);
+    btn.textContent='Theme: '+label;
+    btn.setAttribute('aria-label','Colour theme: '+label);
     var meta=document.querySelector('meta[name=theme-color]');
     if(meta) meta.setAttribute('content', dark?'#15140f':'#f3f0e7');
   }
