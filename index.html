@@ -159,6 +159,16 @@ p:last-child{margin-bottom:0}
   color:var(--faint);margin:0 0 7px;
 }
 .art p{color:var(--soft);text-align:justify;hyphens:auto}
+.art .prod{font-family:var(--text);font-weight:600;font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;color:var(--ink);margin:14px 0 4px}
+.art ul{margin:0 0 6px;padding-left:18px;color:var(--soft)}
+.art li{margin:0 0 5px}
+.art details{margin-top:8px}
+.art summary{cursor:pointer;font-size:.67rem;letter-spacing:.17em;text-transform:uppercase;color:var(--ink);list-style:none}
+.art summary::-webkit-details-marker{display:none}
+.art summary::before{content:"▸ ";color:var(--spot)}
+.art details[open] summary::before{content:"▾ "}
+.art details h5{font-family:var(--text);font-weight:600;font-size:.67rem;letter-spacing:.17em;text-transform:uppercase;margin:12px 0 4px;color:var(--ink)}
+.section-note{text-align:center;font-style:italic;color:var(--soft);margin:-6px auto 20px;max-width:52ch}
 .art .src{margin-top:7px;font-size:.67rem;letter-spacing:.17em;text-transform:uppercase}
 .art .src a{margin-right:12px;border-bottom-color:var(--rule)}
 @media(max-width:560px){.art p{text-align:left;hyphens:none}}
@@ -297,12 +307,12 @@ p:last-child{margin-bottom:0}
 <main id="main">
 <article class="lead">
   <h2 class="headline">I build backend systems for finance.</h2>
-  <p class="standfirst">Payments, lending platforms, and the queues and audit trails they run on.</p>
+  <p class="standfirst">I own the parts of a system that move money, and I make them keep working when something fails.</p>
   <div class="cols3">
-    <p>I am currently at Nav Technologies in Kochi. I work on COLIGO, a multi-tenant lending platform, and on a payment gateway that settles transactions between banks.</p>
-    <p>Before that I built iOS and web products at Lascade App Studio and on my own.</p>
-    <p>I studied Computer Science at CUSAT. In my own time I write Go, mostly infrastructure tools for problems I ran into at work.</p>
-    <p class="ragged">If you want to talk about backend systems, payments or Go, write to <a href="mailto:dhanushpk50@gmail.com">dhanushpk50@gmail.com</a>.</p>
+    <p>At Nav Technologies in Kochi I joined as an intern in January 2025 and was promoted to engineer that May. I lead the rebuild of COLIGO 7.0, our multi-tenant lending platform, built a bank-to-bank payment gateway, and replaced our cron jobs with a scheduler that notices when a job dies.</p>
+    <p>I write the tests as well as the features: most of COLIGO's API test suite is mine. Before Nav I built an AR measurement app at Lascade App Studio that passed 10,000 downloads.</p>
+    <p>I studied Computer Science at CUSAT. In my own time I write Go, mostly infrastructure tools for problems I ran into at work. My stack is Node.js, TypeScript, PostgreSQL and Redis, with Go and Python where they fit.</p>
+    <p class="ragged">I do my best work on teams that already have users and need someone to own a backend domain end to end. Write to <a href="mailto:dhanushpk50@gmail.com">dhanushpk50@gmail.com</a>.</p>
   </div>
 </article>
 
@@ -313,22 +323,31 @@ p:last-child{margin-bottom:0}
 
     <div class="art">
       <h3>Nav Technologies</h3>
-      <p class="kicker">Software Development Engineer &middot; 2025–present</p>
-      <p>Led the architecture for COLIGO 7.0: multi-tenant, transaction-safe processing, caching. It onboarded an NBFC with 150+ branches and ₹500+ Cr AUM.</p>
-      <p>Built a payment gateway on Node.js, Kafka and Postgres that orchestrates transactions across several banks — APIs, webhooks and dashboard — carrying ₹1+ Cr in daily transaction value.</p>
-      <p>Replaced cron scheduling with a Redis-backed queue and watchdog that reruns failed and stalled jobs.</p>
-    </div>
+      <p class="kicker">Software Development Engineer &middot; May 2025–present &middot; intern from Jan 2025</p>
 
-    <div class="art">
-      <h3>Nav Technologies</h3>
-      <p class="kicker">Software Development Intern &middot; 2025</p>
-      <p>Integrated KYC and eNACH workflows. Built a TOTP authentication microservice used across several services.</p>
+      <p class="prod">COLIGO 7.0 &middot; multi-tenant lending platform</p>
+      <ul>
+        <li>Led the team re-architecting the platform for multi-tenancy: a schema per branch, row-locked settlement and closure that are safe to retry, and Redis caching. It onboarded an NBFC with 150+ branches and ₹500+ Cr AUM.</li>
+        <li>Owned the eNACH mandate service on Digio, in Python and FastAPI: register, cancel, presentation scheduling and webhook sync. Built KYC duplicate checks for loan onboarding.</li>
+        <li>Wrote most of the Jest API test suite (5,700+ test cases) and an end-to-end harness for the loan lifecycle.</li>
+      </ul>
+
+      <p class="prod">Payment gateway</p>
+      <ul>
+        <li>Built and shipped a bank-to-bank gateway on Node.js, Kafka and PostgreSQL that orchestrates transactions across several banks: APIs, webhooks, status checks and a dashboard, carrying ₹1+ Cr a day.</li>
+      </ul>
+
+      <p class="prod">Platform &amp; reliability</p>
+      <ul>
+        <li>Replaced cron with a PostgreSQL-backed job scheduler, now in production: a SKIP LOCKED queue, advisory-lock leader election, a heartbeat watchdog that retries stalled jobs and dead-letters the ones that keep failing, and Slack alerts on SLA breaches.</li>
+        <li>Wrote a TOTP two-factor service from the RFC: timing-safe checks, replay blocking and a login audit trail, shared across platforms.</li>
+      </ul>
     </div>
 
     <div class="art">
       <h3>Lascade App Studio</h3>
       <p class="kicker">Software Developer Intern &middot; 2024</p>
-      <p>Built a SaaS iOS measurement app with ARKit. 10,000+ downloads.</p>
+      <p>Built an AR measurement app for iOS end to end. 10,000+ downloads.</p>
     </div>
 
     <div class="band" id="building"><h2>Building</h2></div>
@@ -337,6 +356,20 @@ p:last-child{margin-bottom:0}
       <h3>bastion-os</h3>
       <p class="kicker">Go &middot; 2026</p>
       <p>A bastion built as a protocol-aware proxy rather than a shared SSH host. OIDC login, deny-by-default RBAC, managed credentials, recorded sessions.</p>
+      <details>
+        <summary>Details</summary>
+        <h5>Why I built it</h5>
+        <p>A shared jump host hands every engineer the keys to every box behind it, and the logs only tell you someone logged in. I wanted access that is granted per person and per target, and recorded, without anyone holding the target's real credentials.</p>
+        <h5>Key features</h5>
+        <ul>
+          <li>Login through Keycloak with the OIDC device flow, so the terminal never sees a password.</li>
+          <li>Deny-by-default RBAC in PostgreSQL that fails closed if the database is unreachable.</li>
+          <li>Pinned target host keys, a CIDR allowlist checked before the handshake, and port forwarding blocked.</li>
+          <li>Every session recorded in asciicast format, and every decision written to an audit log.</li>
+        </ul>
+        <h5>Architecture</h5>
+        <p>The gateway terminates SSH on its own listener and host key, authenticates the person, authorizes the target, then opens its own upstream session with a managed credential and splices the channels together. Keycloak, Postgres and the gateway run as one Docker Compose stack. SSH works today; databases, Kubernetes and a web UI are next.</p>
+      </details>
       <p class="src"><a href="https://github.com/dhanush788/bastion-os">Code</a></p>
     </div>
 
@@ -344,6 +377,20 @@ p:last-child{margin-bottom:0}
       <h3>medic</h3>
       <p class="kicker">Go &middot; 2026</p>
       <p>A single-binary health check for hosts, Docker and app dependencies. Every failure prints the command that fixes it, and it exits non-zero for CI.</p>
+      <details>
+        <summary>Details</summary>
+        <h5>Why I built it</h5>
+        <p>When something breaks at night, the first ten minutes go on checking the same things by hand: disk, memory, containers, whether the database answers. Dashboards show trends; I wanted <code>brew doctor</code> for a server: run once, get a verdict and the next command to type.</p>
+        <h5>Key features</h5>
+        <ul>
+          <li>14 check types across the host, Docker, Swarm, systemd, HTTP endpoints and ports, run concurrently.</li>
+          <li>A remediation hint on every warning and failure.</li>
+          <li>Team-specific checks in YAML with no recompiling, and <code>medic init</code> to generate a config from what is running.</li>
+          <li>JSON output and a non-zero exit, so it works as a CI gate or a cron alert.</li>
+        </ul>
+        <h5>Architecture</h5>
+        <p>One static Go binary. Checks whose backend is missing skip rather than fail, so the same binary runs on a laptop, a VM or inside a container. Swarm checks switch on by themselves on manager nodes, and MongoDB support is compiled in only behind a build tag to keep the default binary small.</p>
+      </details>
       <p class="src"><a href="https://github.com/dhanush788/doctor-cli">Code</a></p>
     </div>
 
@@ -352,7 +399,7 @@ p:last-child{margin-bottom:0}
   <aside class="rail">
     <section>
       <h4>Stack</h4>
-      <p>Node.js, TypeScript and Go on the backend, with Postgres, Redis and Kafka. React and Next.js on the web, Swift on iOS. AWS and GCP, Docker, CI/CD.</p>
+      <p>Node.js, TypeScript and Go on the backend, Python where it fits. PostgreSQL, MySQL, Redis and Kafka. AWS (EC2, SQS, ECS), Docker, Linux, CI/CD. Jest for tests. OIDC, TOTP and RBAC for access.</p>
     </section>
 
     <section>
@@ -377,34 +424,20 @@ p:last-child{margin-bottom:0}
   <div class="art">
     <h3>JustDate</h3>
     <p class="kicker">Next.js &middot; Supabase &middot; 2025</p>
-    <p>A dating app for university campuses, on Next.js and Supabase with encrypted messages. Ran on three campuses with 1,000 users.</p>
-    <p class="src"><a href="https://github.com/dhanush788/Mingliko">Code</a></p>
+    <p>A dating app for university campuses with real-time matching and encrypted messaging. Ran on three campuses with 1,000+ users.</p>
   </div>
 
   <div class="art">
     <h3>Passkey Linker</h3>
-    <p class="kicker">JavaScript &middot; Deprecated &middot; 2024</p>
-    <p>An npm package for adding passkey sign-in to a web app, without the FIDO2 setup.</p>
+    <p class="kicker">JavaScript &middot; WebAuthn &middot; 2024 &middot; Deprecated</p>
+    <p>An npm package that wrapped the browser WebAuthn API for passkey sign-up and sign-in. 34 releases before I retired it.</p>
     <p class="src"><a href="https://www.npmjs.com/package/passkey_linker">npm</a><a href="https://github.com/dhanush788/passkey-linker">Code</a></p>
   </div>
-
-  <div class="art">
-    <h3>ARMeasure</h3>
-    <p class="kicker">Swift &middot; ARKit &middot; 2024</p>
-    <p>An iOS measurement app in Swift, using ARKit and LiDAR.</p>
-  </div>
-
-  <div class="art">
-    <h3>ChatWithDB</h3>
-    <p class="kicker">NestJS &middot; RAG &middot; 2025</p>
-    <p>Natural language queries over NoSQL databases, using RAG.</p>
-    <p class="src"><a href="https://github.com/dhanush788/chatwithdb">Code</a></p>
-  </div>
-
 </div>
 </main>
 
 <div class="band" id="writing"><h2>Writing</h2></div>
+<p class="section-note">Notes from building backend systems: databases, infrastructure, and the commands I actually use.</p>
 
 <div class="cols2">
 <!-- WRITING:START -->
