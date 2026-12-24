@@ -98,7 +98,7 @@
 %----------SUMMARY----------
 \section{Summary}
 \vspace{2pt}
-\small{Software engineer building financial infrastructure --- multi-tenant lending platforms, bank-to-bank payment orchestration, and the queueing and auditing that keep them correct under failure. Node.js, TypeScript and Go on the backend; React, Next.js and Swift when the problem reaches the user.}
+\small{Software engineer building financial infrastructure --- multi-tenant lending platforms, bank-to-bank payment orchestration, and the queueing that keeps them correct under failure. Node.js, TypeScript, Go; React and Swift.}
 \vspace{-4pt}
 
 %-----------EXPERIENCE-----------
@@ -110,8 +110,7 @@
       {Software Development Engineer}{Kochi, India}
       \resumeItemListStart
         \resumeItem{Led a team architecting \textbf{COLIGO 7.0} with multi-tenant architecture, transaction-safe processing and a caching layer, enabling onboarding of an NBFC client with \textbf{150+ branches}, \textbf{Rs.500+ Cr AUM} and \textbf{Rs.1+ Cr} in daily transaction value.}
-        \resumeItem{Built a \textbf{payment gateway} for a major financial organisation orchestrating transactions between multiple banks, on a queue-based asynchronous architecture using \textbf{Node.js, Kafka and PostgreSQL} with standard encryption, logging and authentication.}
-        \resumeItem{Delivered that gateway end to end --- REST APIs, webhook endpoints, the dashboard and payment-status checking --- and owned it through production rollout.}
+        \resumeItem{Built a \textbf{payment gateway} for a major financial organisation orchestrating transactions between multiple banks on a queue-based asynchronous architecture (\textbf{Node.js, Kafka, PostgreSQL}), delivering it end to end --- REST APIs, webhooks, dashboard and payment-status checking --- and owning it through production rollout.}
         \resumeItem{Architected a \textbf{Redis-backed queue and watchdog} that auto-detects and reruns failed or stalled jobs, replacing unreliable cron scheduling and eliminating silent failures for a major client.}
       \resumeItemListEnd
 
@@ -127,7 +126,7 @@
       {Lascade App Studio}{Aug 2024 -- Oct 2024}
       {Software Developer Intern}{Kochi, India}
       \resumeItemListStart
-        \resumeItem{Developed a SaaS iOS application using AR for measurement, handling end-to-end development including UI design and AR feature implementation, achieving over \textbf{10,000 downloads} with \textbf{90\% accuracy}.}
+        \resumeItem{Built an AR measurement iOS app end to end, from UI to AR features, reaching \textbf{10,000+ downloads} at \textbf{90\% accuracy}.}
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
@@ -139,44 +138,25 @@
       \resumeProjectHeading
         {\textbf{\href{https://github.com/dhanush788/bastion-os}{Bastion-OS}} $|$ \emph{Go, PostgreSQL, Docker, OIDC}}{}
         \resumeItemListStart
-          \resumeItem{Building a containerised bastion / jump-host platform that brokers secure, audited access to internal infrastructure, treating the bastion as a protocol-aware proxy rather than a shared SSH host.}
-          \resumeItem{Implemented an SSH proxy with session recording, OIDC device-flow authentication against Keycloak, and deny-by-default RBAC in PostgreSQL, so users never hold the target system's real credentials.}
+          \resumeItem{Building a containerised bastion that brokers audited access to internal infrastructure as a protocol-aware proxy: SSH session recording, OIDC device-flow auth against Keycloak and deny-by-default RBAC in PostgreSQL, so users never hold the target system's real credentials.}
         \resumeItemListEnd
 
       \resumeProjectHeading
         {\textbf{\href{https://github.com/dhanush788/doctor-cli}{Medic}} $|$ \emph{Go, Docker, CLI}}{}
         \resumeItemListStart
-          \resumeItem{Built a single-binary environment health diagnostic for on-call triage and CI preflight, sweeping host, Docker and dependency checks in one pass and exiting non-zero so it drops straight into pipelines.}
-          \resumeItem{Every failing check emits a remediation hint; user-defined checks are added in YAML without recompiling, and Docker Swarm checks activate automatically on manager nodes.}
+          \resumeItem{Built a single-binary environment health diagnostic for on-call triage and CI preflight: host, Docker and dependency checks in one pass with a remediation hint per failure, user-defined checks in YAML, and a non-zero exit that drops straight into pipelines.}
         \resumeItemListEnd
 
       \resumeProjectHeading
         {\textbf{\href{https://github.com/dhanush788/Mingliko}{JustDate}} $|$ \emph{Next.js, Turborepo, Supabase}}{}
         \resumeItemListStart
-          \resumeItem{Developed a full-stack dating application using Next.js with Turborepo and Supabase, featuring real-time matching, messaging and end-to-end message encryption.}
-          \resumeItem{Deployed and scaled the platform across \textbf{3 university campuses}, supporting over \textbf{1000 active users} in real time.}
+          \resumeItem{Built a full-stack dating app with real-time matching and end-to-end encrypted messaging, scaled across \textbf{3 university campuses} to \textbf{1,000+ active users}.}
         \resumeItemListEnd
 
       \resumeProjectHeading
-        {\textbf{\href{https://www.npmjs.com/package/passkey_linker}{Passkey Linker}} $|$ \emph{JavaScript} $|$ \emph{Deprecated}}{}
+        {\textbf{\href{https://www.npmjs.com/package/passkey_linker}{Passkey Linker}} $|$ \emph{JavaScript, FIDO2}}{}
         \resumeItemListStart
-          \resumeItem{Built and published an NPM package for integrating passkey authentication into web apps, abstracting away FIDO2's setup complexity.}
-          \resumeItem{Implemented FIDO2-based challenge-response flow with RSA for encryption, handling registration and login end-to-end.}
-          \resumeItem{Published on npm with \textbf{50+ weekly downloads}.}
-        \resumeItemListEnd
-
-      \resumeProjectHeading
-        {\textbf{\href{https://github.com/dhanush788/chatwithdb}{ChatWithDB}} $|$ \emph{NestJS, Node.js}}{}
-        \resumeItemListStart
-          \resumeItem{Implemented Retrieval-Augmented Generation (RAG) architecture for querying NoSQL databases using natural language.}
-          \resumeItem{Optimized for low-latency responses, ensuring fast and efficient data retrieval and conversational performance.}
-        \resumeItemListEnd
-
-      \resumeProjectHeading
-        {\textbf{ARMeasure} $|$ \emph{Swift, ARKit}}{}
-        \resumeItemListStart
-          \resumeItem{Pioneered an iOS app with augmented reality features, enhancing precision through LiDAR integration.}
-          \resumeItem{Integrated SwiftData for efficient local data management and used shader techniques to optimize visualization and overall app performance.}
+          \resumeItem{Built and published an npm package that adds passkey authentication to web apps, implementing the FIDO2 challenge-response flow end to end for registration and login.}
         \resumeItemListEnd
 \resumeSubHeadingListEnd
 
@@ -192,11 +172,11 @@
 \section{Technical Skills}
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
-     \textbf{Languages}{: JavaScript, TypeScript, Go, Swift, Python, Java, Dart, SQL} \\
-     \textbf{Frameworks}{: Node.js, Nest.js, Express, React, Next.js, Angular, React Native, SwiftUI, Flutter, FastAPI} \\
-     \textbf{Data \& Messaging}{: PostgreSQL, MySQL, Oracle DB, MongoDB Atlas, Supabase, Firebase, Redis, Kafka} \\
-     \textbf{DevOps / Tools}{: AWS, GCP, Docker, CI/CD, Monitoring, Alerting, Backup, Linux} \\
-     \textbf{Security}{: OIDC, TOTP / 2FA, WebAuthn (FIDO2), JWT, RBAC, KYC \& eNACH integrations}
+     \textbf{Languages}{: JavaScript, TypeScript, Go, Swift, Python, SQL} \\
+     \textbf{Frameworks}{: Node.js, NestJS, Express, React, Next.js, SwiftUI} \\
+     \textbf{Data \& Messaging}{: PostgreSQL, MySQL, Oracle DB, MongoDB, Supabase, Redis, Apache Kafka} \\
+     \textbf{Infrastructure}{: AWS, GCP, Docker, CI/CD, Linux, monitoring and alerting} \\
+     \textbf{Security}{: OIDC, TOTP / 2FA, WebAuthn (FIDO2), JWT, RBAC}
     }}
  \end{itemize}
 \vspace{-6pt}
